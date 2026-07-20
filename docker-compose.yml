@@ -1,0 +1,21 @@
+services:
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "8080:80"
+    volumes:
+      - ./wordpress:/usr/share/nginx/html
+  php:
+    build: 
+      context: ./docker/php
+  maria-db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: root123
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress123
+    volumes:
+      - db_data:/var/lib/mysql
+volumes:
+  db_data:
